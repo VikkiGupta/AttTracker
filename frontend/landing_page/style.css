@@ -1,0 +1,127 @@
+:root {
+    --primary: #0d6efd;
+    --gradient: linear-gradient(135deg, #0d6efd, #66b2ff);
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f9f9f9;
+    min-height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .hero {
+    background: var(--gradient);
+    color: white;
+    padding: 120px 20px;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .hero .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-custom {
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    border-radius: 50px;
+  }
+
+  .btn-outline-light:hover {
+    background-color: white;
+    color: var(--primary);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    transition: 0.3s ease;
+  }
+
+  .card {
+    border: none;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s ease-in-out;
+    background: rgba(255,255,255,0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  section {
+    width: 100%;
+    display: block;
+    padding: 60px 0;
+  }
+
+  #features {
+    background-color: #f5f7fa;
+    min-height: 60vh;
+    flex: 1;
+  }
+
+  footer {
+    background-color: var(--primary);
+    color: white;
+    padding: 30px 0;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.8rem;
+    }
+    
+    .hero {
+      padding: 80px 15px;
+    }
+    
+    section {
+      padding: 40px 0;
+    }
+  }

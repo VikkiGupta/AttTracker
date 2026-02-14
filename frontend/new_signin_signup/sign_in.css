@@ -1,0 +1,121 @@
+/* Animated Gradient Background */
+.animated-bg {
+  background: linear-gradient(-45deg, #a084ee, #f4f2ff, #6f58c9, #e0d9ff);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+/* Background Animation Keyframes */
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Fade-in Animation */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Body Reset */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphic Card Styling */
+.bg-white {
+  z-index: 10;
+  position: relative;
+  backdrop-filter: blur(15px);
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.bg-white:hover {
+  transform: scale(1.02);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Headings */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #6f58c9;
+}
+
+/* Buttons */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.02);
+}
+
+/* Toggle Button Active State */
+button.active-tab {
+  color: #6f58c9;
+  border-bottom: 2px solid #6f58c9;
+}
+
+/* Input Fields */
+input {
+  transition: all 0.3s ease;
+  background-color: #f9f8ff;
+}
+
+input:focus {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(160, 132, 238, 0.5);
+}
+
+/* Label Animation (if you ever add floating labels) */
+input:focus + label,
+input:not(:placeholder-shown) + label {
+  transform: translateY(-20px);
+  font-size: 0.85rem;
+  color: #6f58c9;
+}
+
+/* Link Hover */
+a {
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #4c35a7;
+  text-decoration: underline;
+}
