@@ -6,7 +6,7 @@ document.getElementById("submitSignIn").addEventListener("click", async (e) => {
       const password = document.getElementById("signInPassword").value;
   
       try {
-        const response = await axios.post("http://localhost:3000/api/v1/user/signin", {
+        const response = await axios.post("http://localhost:3000/api/signin", {
           email,
           password,
         });

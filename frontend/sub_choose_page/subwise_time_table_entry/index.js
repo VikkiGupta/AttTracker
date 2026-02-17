@@ -20,7 +20,7 @@ if (!token) {
 async function getSubjects() {
     try {
         // First try to get subjects from API
-        const response = await fetch('/api/v1/user/subjects', {
+        const response = await fetch('/api/subjects', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -150,7 +150,7 @@ function updateSchedule(day, subject, isChecked) {
 async function loadExistingSchedule() {
     try {
         console.log('Fetching schedule from API...');
-        const response = await fetch('/api/v1/user/schedule', {
+        const response = await fetch('/api/schedule', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,

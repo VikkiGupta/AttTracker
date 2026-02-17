@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         subjectGrid.classList.add('d-none');
         
         try {
-            const response = await fetch('/api/v1/user/dashboard', {
+            const response = await fetch('/api/dashboard', {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         scheduleLoading.classList.remove('d-none');
         scheduleContent.classList.add('d-none');
         
-        fetch('/api/v1/user/schedule', {
+        fetch('/api/schedule', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         try {
             // If we have an ID, use it to delete from API
             if (subjectId) {
-                const response = await fetch(`/api/v1/user/subjects/${subjectId}`, {
+                const response = await fetch(`/api/subjects/${subjectId}`, {
                     method: 'DELETE',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -552,7 +552,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             try {
                 console.log(`Attempting to create subject: ${subjectName} (attempt ${retries + 1})`);
                 
-                const response = await fetch('/api/v1/user/subjects', {
+                const response = await fetch('/api/subjects', {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`,

@@ -88,7 +88,7 @@ async function fetchAllSubjectsFromAPI() {
     if (!token) return [];
     
     console.log("Fetching all subjects from API with full details...");
-    const response = await fetch('/api/v1/user/subjects', {
+    const response = await fetch('/api/subjects', {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`
@@ -211,7 +211,7 @@ async function createSubjectWithRetry(token, subjectName, maxRetries = 2) {
     try {
       console.log(`Attempting to create subject: ${subjectName} (attempt ${retries + 1})`);
       
-      const response = await fetch('/api/v1/user/subjects', {
+      const response = await fetch('/api/subjects', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

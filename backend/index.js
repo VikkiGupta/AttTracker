@@ -8,7 +8,7 @@ const connectDB=require('./db');
 // Basic middleware
 app.use(express.json());
 app.use(cors()); 
-app.use("/api/v1/user", userRouter);
+app.use("/api", userRouter);
 
 async function main() {
   try {
