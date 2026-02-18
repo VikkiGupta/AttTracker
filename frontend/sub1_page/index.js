@@ -110,7 +110,7 @@ async function fetchSubjectData() {
             
             if (!targetSubjectId && subjectName) {
                 // First need to get the subject ID by name
-                const subjectsResponse = await fetch('/api/v1/user/subjects', {
+                const subjectsResponse = await fetch('/api/subjects', {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -136,7 +136,7 @@ async function fetchSubjectData() {
             }
             
             // Now get the complete subject data with attendance records
-            const response = await fetch(`/api/v1/user/subjects/${targetSubjectId}/complete`, {
+            const response = await fetch(`/api/subjects/${targetSubjectId}/complete`, {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -177,7 +177,7 @@ async function fetchSubjectData() {
             // Fall back to separate API calls
             console.log('Falling back to separate API calls');
             
-            const response = await fetch('/api/v1/user/subjects', {
+            const response = await fetch('/api/subjects', {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -211,7 +211,7 @@ async function fetchSubjectData() {
             // If we found the subject, fetch its attendance records
             if (subjectDataResult) {
                 try {
-                    const attendanceResponse = await fetch(`/api/v1/user/attendance/${subjectDataResult._id}`, {
+                    const attendanceResponse = await fetch(`/api/attendance/${subjectDataResult._id}`, {
                         method: 'GET',
                         headers: {
                             'Authorization': `Bearer ${token}`,

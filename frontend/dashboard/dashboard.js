@@ -711,6 +711,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Setup notifications dropdown
     function setupNotifications() {
-        // Implementation of setupNotifications function
+        
     }
 });
