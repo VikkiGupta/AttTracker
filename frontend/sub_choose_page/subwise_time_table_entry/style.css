@@ -23,6 +23,19 @@ body::before {
     z-index: 0;
 }
 
+.nav-link.active {
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+.profile-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+
 /* Gradient Animation for Background */
 @keyframes gradientBG {
     0% { background-position: 0% 50%; }

@@ -262,7 +262,7 @@ async function saveSchedule(event) {
         console.log("Schedule data to save:", scheduleItems);
         
         // Send to API
-        const response = await fetch('/api/v1/user/schedule', {
+        const response = await fetch('/api/schedule', {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`,
