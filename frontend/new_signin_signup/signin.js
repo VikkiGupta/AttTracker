@@ -11,13 +11,14 @@ document.getElementById("submitSignIn").addEventListener("click", async (e) => {
           password,
         });
   
-        const token = response.data.token;
+        const token = response.data.token?.trim();
         if (!token) {
           alert("Signin failed: Token not received");
           return;
         }
-  
+
         localStorage.setItem("token", token);
+        console.log('Stored token:', token ? `${token.slice(0, 10)}...` : token);
         alert("Signin successful");
         window.location.href = "../dashboard/dashboard.html";
   

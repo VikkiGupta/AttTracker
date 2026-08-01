@@ -1,13 +1,12 @@
 const { Router } = require("express")
 const { User, Subject, Schedule, Attendance } = require("../model")
 const jwt = require("jsonwebtoken")
-const { JWT_USER_PASSWORD } = require("../config")
+const JWT_USER_PASSWORD = process.env.JWT_USER_PASSWORD || 'fallback-secret-key'
 const { userMiddleware } = require("../middlewares/user");
 const bcrypt = require("bcrypt")
 const saltRounds = 10
 const zod = require("zod")
 const mongoose = require("mongoose")
-const { JWT_SECRET } = require('../config');
 
 const userRouter = Router()
 
@@ -108,9 +107,12 @@ userRouter.post("/signin", async function(req, res) {
         console.log("Login successful for:", email);
         
         // Create and sign JWT
+        const jwtSecret = process.env.JWT_USER_PASSWORD?.trim() || 'fallback-secret-key';
         const token = jwt.sign({
             id: user._id,
-        }, JWT_USER_PASSWORD || 'fallback-secret-key');
+        }, jwtSecret, {
+            expiresIn: '30d'
+        });
         
         return res.status(200).json({ 
             message: "Signin successful", 
@@ -133,7 +135,6 @@ userRouter.get("/subjects", userMiddleware, async function(req, res) {
     }
 })
 
-/* 
 // Get a single subject by ID - REMOVED DURING ROLLBACK
 userRouter.get("/subjects/:id", userMiddleware, async function(req, res) {
     try {
@@ -251,7 +252,7 @@ userRouter.get("/subjects/:id", userMiddleware, async function(req, res) {
         res.status(500).json({ error: "Failed to fetch subject details" });
     }
 })
-*/
+
 
 // Create a new subject
 userRouter.post("/subjects", userMiddleware, async function(req, res) {
@@ -259,6 +260,7 @@ userRouter.post("/subjects", userMiddleware, async function(req, res) {
         name: zod.string().nonempty("Subject name is required")
     })
     
+    console.log(req);
     const result = subjectSchema.safeParse(req.body)
     if (!result.success) {
         return res.status(400).json({ errors: result.error.errors })

@@ -8,7 +8,7 @@ const scheduleData = {
     Sunday: []
 };
 
-// Get token from localStorage
+// Get token from localStorage (Sirf token read karne ke liye)
 const token = localStorage.getItem('token');
 
 // If no token, redirect to login
@@ -16,11 +16,13 @@ if (!token) {
     window.location.href = '../../new_signin_signup/index.html';
 }
 
-// Get all subject names from the API
+// ---------------------------------------------------------
+// GET SUBJECTS DIRECTLY FROM MONGODB (NO LOCAL STORAGE)
+// ---------------------------------------------------------
 async function getSubjects() {
     try {
-        // First try to get subjects from API
-        const response = await fetch('/api/subjects', {
+        // FIX: Exact URL for Backend (Port 3000)
+        const response = await fetch('http://localhost:3000/api/subjects', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -33,124 +35,24 @@ async function getSubjects() {
                 console.log(`Successfully loaded ${data.subjects.length} subjects from API`);
                 return data.subjects.map(subject => subject.name);
             }
+        } else {
+            console.error(`API returned error status: ${response.status}`);
         }
-        
-        // Fallback to localStorage if API fails
-        console.log('Falling back to localStorage for subjects');
-        return getSubjectsFromLocalStorage();
-        
+        return [];
     } catch (error) {
         console.error('Error getting subjects:', error);
-        return getSubjectsFromLocalStorage();
-    }
-}
-
-// Fallback: Get subjects from localStorage
-function getSubjectsFromLocalStorage() {
-    const userInfo = parseToken(token);
-    if (!userInfo || !userInfo.id) return [];
-    
-    try {
-        const subjects = JSON.parse(localStorage.getItem(`subjects_${userInfo.id}`)) || [];
-        console.log(`Loaded ${subjects.length} subjects from localStorage:`, subjects);
-        return subjects;
-    } catch (error) {
-        console.error('Error parsing subjects from localStorage:', error);
         return [];
     }
 }
 
-// Initialize the schedule table
-async function initScheduleTable() {
-    const tbody = document.getElementById('scheduleTable');
-    
-    try {
-        // Show loading message
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4"><div class="spinner-border text-primary"></div><p class="mt-2">Loading your schedule...</p></td></tr>';
-        
-        // Try to load existing schedule data
-        await loadExistingSchedule();
-        
-        // Get subjects from API or localStorage
-        const subjects = await getSubjects();
-        console.log(`Loaded ${subjects.length} subjects for schedule table`);
-        
-        if (!subjects || subjects.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4">No subjects found. Please add subjects first.</td></tr>';
-            // Disable buttons if no subjects
-            const btns = document.querySelectorAll('.gradient-btn');
-            btns.forEach(btn => btn.disabled = true);
-            return;
-        }
-        
-        // Clear existing table content
-        tbody.innerHTML = '';
-        
-        // Make sure all subjects are listed in the table
-        subjects.forEach(subject => {
-            const row = document.createElement('tr');
-            row.className = 'subject-row fade-in';
-            
-            // Subject name cell
-            const subjectCell = document.createElement('td');
-            subjectCell.className = 'fw-bold';
-            subjectCell.textContent = subject;
-            
-            row.appendChild(subjectCell);
-
-            // Create checkbox cells for each day
-            ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].forEach(day => {
-                const cell = document.createElement('td');
-                const checkboxDiv = document.createElement('div');
-                checkboxDiv.className = 'form-check d-flex justify-content-center';
-                
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.className = 'form-check-input';
-                checkbox.checked = scheduleData[day].includes(subject);
-                checkbox.style.transform = 'scale(1.5)';
-                checkbox.id = `${subject}-${day}`;
-                
-                checkbox.addEventListener('change', () => updateSchedule(day, subject, checkbox.checked));
-                
-                checkboxDiv.appendChild(checkbox);
-                cell.appendChild(checkboxDiv);
-                row.appendChild(cell);
-            });
-
-            tbody.appendChild(row);
-        });
-        
-        // Enable save buttons
-        const btns = document.querySelectorAll('.gradient-btn');
-        btns.forEach(btn => btn.disabled = false);
-        
-        console.log('Schedule table initialized successfully with', subjects.length, 'subjects');
-    } catch (error) {
-        console.error('Error initializing schedule table:', error);
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">Failed to load subjects. Please try again.</td></tr>';
-    }
-}
-
-// Update schedule data
-function updateSchedule(day, subject, isChecked) {
-    if (isChecked) {
-        if (!scheduleData[day].includes(subject)) {
-            scheduleData[day].push(subject);
-        }
-    } else {
-        const index = scheduleData[day].indexOf(subject);
-        if (index > -1) {
-            scheduleData[day].splice(index, 1);
-        }
-    }
-}
-
-// Load existing schedule from API
+// ---------------------------------------------------------
+// LOAD EXISTING SCHEDULE FROM MONGODB
+// ---------------------------------------------------------
 async function loadExistingSchedule() {
     try {
         console.log('Fetching schedule from API...');
-        const response = await fetch('/api/schedule', {
+        // FIX: Exact URL for Backend (Port 3000)
+        const response = await fetch('http://localhost:3000/api/schedule', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -195,60 +97,122 @@ async function loadExistingSchedule() {
     }
 }
 
-// Initialize the page
-(async function init() {
+// ---------------------------------------------------------
+// INITIALIZE SCHEDULE TABLE
+// ---------------------------------------------------------
+async function initScheduleTable() {
+    const tbody = document.getElementById('scheduleTable');
+    
     try {
-        await loadExistingSchedule();
-        await initScheduleTable();
+        // Show loading message
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4"><div class="spinner-border text-primary"></div><p class="mt-2">Loading your schedule...</p></td></tr>';
         
-        // Setup event listeners for buttons
-        document.getElementById('saveBtn').addEventListener('click', saveSchedule);
-        document.getElementById('finishBtn').addEventListener('click', saveSchedule);
-    } catch (error) {
-        console.error('Initialization error:', error);
-    }
-})();
+        // Try to load existing schedule data
+        await loadExistingSchedule();
+        
+        // Get subjects from API
+        const subjects = await getSubjects();
+        console.log(`Loaded ${subjects.length} subjects for schedule table`);
+        
+        if (!subjects || subjects.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-warning">No subjects found. Please add subjects first.</td></tr>';
+            const btns = document.querySelectorAll('.gradient-btn');
+            btns.forEach(btn => btn.disabled = true);
+            return;
+        }
+        
+        // Clear existing table content
+        tbody.innerHTML = '';
+        
+        // Make sure all subjects are listed in the table
+        subjects.forEach(subject => {
+            const row = document.createElement('tr');
+            row.className = 'subject-row fade-in';
+            
+            const subjectCell = document.createElement('td');
+            subjectCell.className = 'fw-bold';
+            subjectCell.textContent = subject;
+            
+            row.appendChild(subjectCell);
 
-// Handle save schedule button
+            // Create checkbox cells for each day
+            ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].forEach(day => {
+                const cell = document.createElement('td');
+                const checkboxDiv = document.createElement('div');
+                checkboxDiv.className = 'form-check d-flex justify-content-center';
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'form-check-input';
+                checkbox.checked = scheduleData[day].includes(subject);
+                checkbox.style.transform = 'scale(1.5)';
+                checkbox.id = `${subject}-${day}`;
+                
+                checkbox.addEventListener('change', () => updateSchedule(day, subject, checkbox.checked));
+                
+                checkboxDiv.appendChild(checkbox);
+                cell.appendChild(checkboxDiv);
+                row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+        });
+        
+        const btns = document.querySelectorAll('.gradient-btn');
+        btns.forEach(btn => btn.disabled = false);
+        
+    } catch (error) {
+        console.error('Error initializing schedule table:', error);
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">Failed to load subjects. Make sure backend is running.</td></tr>';
+    }
+}
+
+// Update schedule data array when checked/unchecked
+function updateSchedule(day, subject, isChecked) {
+    if (isChecked) {
+        if (!scheduleData[day].includes(subject)) {
+            scheduleData[day].push(subject);
+        }
+    } else {
+        const index = scheduleData[day].indexOf(subject);
+        if (index > -1) {
+            scheduleData[day].splice(index, 1);
+        }
+    }
+}
+
+// ---------------------------------------------------------
+// SAVE SCHEDULE DIRECTLY TO MONGODB
+// ---------------------------------------------------------
 async function saveSchedule(event) {
     try {
         console.log("Saving schedule...");
-        // Determine which button was clicked
         const isFinishButton = event.target.id === 'finishBtn';
         const buttonId = isFinishButton ? 'finishBtn' : 'saveBtn';
         
-        // Get the button that was clicked
         const clickedButton = document.getElementById(buttonId);
         const originalText = clickedButton.textContent;
         
-        // Disable all buttons to prevent double submission
         document.getElementById('saveBtn').disabled = true;
         document.getElementById('finishBtn').disabled = true;
         
-        // Update the clicked button to show saving state
         clickedButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Saving...';
         
         const defaultStartTime = "9:00 AM";
         const defaultEndTime = "10:00 AM";
         
-        // Get all subjects
         const subjects = await getSubjects();
-        
-        // Prepare schedule data
         const scheduleItems = [];
         
-        // For each subject, check which days are selected
         subjects.forEach(subject => {
             const days = [];
             
-            // Check each day for this subject
             ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].forEach(day => {
                 if (scheduleData[day].includes(subject)) {
                     days.push(day);
                 }
             });
             
-            // Only add subjects that have at least one day selected
             if (days.length > 0) {
                 scheduleItems.push({
                     subjectId: subject,
@@ -261,8 +225,8 @@ async function saveSchedule(event) {
         
         console.log("Schedule data to save:", scheduleItems);
         
-        // Send to API
-        const response = await fetch('/api/schedule', {
+        // FIX: Exact URL for Backend (Port 3000)
+        const response = await fetch('http://localhost:3000/api/schedule', {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -280,30 +244,39 @@ async function saveSchedule(event) {
         const result = await response.json();
         console.log("Schedule saved successfully:", result);
         
-        // If this is the finish button, redirect immediately
         if (isFinishButton) {
             window.location.href = '../../dashboard/dashboard.html';
             return;
         }
         
-        // Otherwise show success message
         alert('Schedule saved successfully!');
         
-        // Reset button states
         document.getElementById('saveBtn').disabled = false;
         document.getElementById('finishBtn').disabled = false;
         clickedButton.textContent = originalText;
         
     } catch (error) {
         console.error('Error saving schedule:', error);
-        
-        // Show error alert
         alert(`Failed to save schedule: ${error.message}`);
         
-        // Reset button states
         document.getElementById('saveBtn').disabled = false;
         document.getElementById('finishBtn').disabled = false;
         document.getElementById('saveBtn').textContent = 'Save Schedule';
         document.getElementById('finishBtn').textContent = 'Finish Setup';
     }
 }
+
+// ---------------------------------------------------------
+// INITIALIZE
+// ---------------------------------------------------------
+(async function init() {
+    try {
+        await loadExistingSchedule();
+        await initScheduleTable();
+        
+        document.getElementById('saveBtn').addEventListener('click', saveSchedule);
+        document.getElementById('finishBtn').addEventListener('click', saveSchedule);
+    } catch (error) {
+        console.error('Initialization error:', error);
+    }
+})();

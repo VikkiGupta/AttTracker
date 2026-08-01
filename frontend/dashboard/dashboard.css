@@ -133,6 +133,10 @@ body {
     margin-bottom: 1rem;
   }
 
+  #signOutBtn{
+    border: 0px dashed white;
+  }
+
   #emptyState {
     background-color: #f8f9fa;
     border-radius: 10px;

@@ -1,17 +1,19 @@
 const jwt = require("jsonwebtoken")
-const { JWT_USER_PASSWORD } = require("../config")
 
 function userMiddleware(req, res, next) {
     try {
         const authHeader = req.headers.authorization
+        const JWT_USER_PASSWORD = process.env.JWT_USER_PASSWORD?.trim() || 'fallback-secret-key'
         
         if (!authHeader) {
+            console.error('Authorization header missing');
             return res.status(401).json({
                 message: "Authorization header missing"
             });
         }
         
-        const token = authHeader.split(" ")[1];
+        const token = authHeader.split(" ")[1]?.trim();
+        console.log('Auth header present:', Boolean(authHeader), 'token prefix:', token ? `${token.slice(0, 10)}...` : 'none', 'jwt secret loaded:', Boolean(process.env.JWT_USER_PASSWORD));
         
         if (!token) {
             return res.status(401).json({
@@ -30,13 +32,14 @@ function userMiddleware(req, res, next) {
             });
         }
     } catch (error) {
-        if (error.name === 'JsonWebTokenError') {
-            return res.status(401).json({
-                message: "Invalid token"
-            });
-        } else if (error.name === 'TokenExpiredError') {
+        console.error('JWT verification failed:', error.name, error.message);
+        if (error.name === 'TokenExpiredError') {
             return res.status(401).json({
                 message: "Token expired"
+            });
+        } else if (error.name === 'JsonWebTokenError') {
+            return res.status(401).json({
+                message: "Invalid token"
             });
         } else {
             return res.status(500).json({
