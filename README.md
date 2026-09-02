@@ -1,34 +1,35 @@
 # AttTracker - Attendance Tracker Application
 
-AttTracker ek simple aur efficient Attendance Tracking system hai jo students, employees, ya kisi bhi organization ki attendance ko manage aur track karne ke liye banaya gaya hai.
-Iski madad se aap rozana ki attendance ko aasani se record aur analyze kar sakte hain.
+AttTracker is a simple and efficient attendance tracking system designed to manage and monitor attendance for students, employees, or organizations. It allows you to record, organize, and analyze daily attendance records effortlessly.
 
-## 🚀 Features (Khasiyat)
+## 🚀 Features
 
-- **User Authentication:** Secure login aur signup (Admin, Teacher, ya Student/Employee ke liye).
-- **Easy Attendance Marking:** Sirf ek click me Present, Absent, ya Leave mark karein.
-- **Real-time Dashboard:** Total percentage aur attendance ki summary ek hi jagah dekhein.
-- **Report Generation:** Monthly ya weekly attendance reports ko view aur export karne ka option.
-- **Responsive Design:** Mobile aur Desktop dono par smooth chalta hai.
+- **User Authentication:** Secure login and registration for Admins, Teachers, and Students/Employees.
+- **Easy Attendance Marking:** Mark Present, Absent, or Leave with a single click.
+- **Real-time Dashboard:** View overall attendance percentages, statistics, and daily summaries in one place.
+- **Report Generation:** View and export weekly and monthly attendance reports.
+- **Responsive Design:** Fully optimized for seamless use on both mobile and desktop screens.
 
-## 🛠️ Tech Stack (Kisme banaya hai)
+## 🛠️ Tech Stack
 
-*Aapne jis technology ka use kiya hai, use tick/uncheck karein ya badlein:*
-- **Frontend:** HTML, CSS, JavaScript 
-- **Backend:** Node.js/express.js
-- **Database:** MongoDB 
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
 
-## 💻 Getting Started (Kaise Setup Karein)
+## 💻 Getting Started
 
-Apne local system par is project ko chalane ke liye niche diye gaye steps follow karein:
+Follow these steps to set up and run the project locally on your machine:
 
 ### Prerequisites
-Aapke system me ye install hona chahiye:
+
+Ensure you have the following installed:
 - Git
-- Node.js
+- Node.js (v14 or higher recommended)
+- MongoDB (running locally or via MongoDB Atlas URI)
 
 ### Installation Steps
 
-1. **Repository ko clone karein:**
+1. **Clone the repository:**
    ```bash
    git clone [https://github.com/VikkiGupta/AttTracker.git](https://github.com/VikkiGupta/AttTracker.git)
+   cd AttTracker
